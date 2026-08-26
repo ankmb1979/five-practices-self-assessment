@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five Practices Leadership Self-Assessment</title>
+<style>
+:root{--bg:#f5f3ee;--panel:#fffdf8;--ink:#1f2933;--muted:#5d6670;--line:#d8d3ca;--accent:#6b3f2a;--soft:#eee6dd;--good:#eff4f1;--radius:16px}
+*{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+main{max-width:980px;margin:auto;padding:28px 18px 60px}
+.hero,.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 7px 24px rgba(0,0,0,.06)}
+.hero{padding:28px;margin-bottom:18px}.panel{padding:22px;margin-top:18px}
+h1{font-size:clamp(1.8rem,4vw,2.8rem);margin:0 0 8px}h2{margin-top:0}.small{font-size:.92rem;color:var(--muted)}
+.notice{background:var(--soft);border-left:4px solid var(--accent);padding:12px 14px;border-radius:8px;margin-top:14px}
+.progress-wrap{margin:18px 0 6px}.progress-bar{height:10px;background:#e6e1d9;border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:var(--accent);transition:.2s}.question{font-size:1.22rem;font-weight:700;margin:8px 0 18px}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.scale button{padding:13px 8px;border:1px solid var(--line);background:#fff;border-radius:10px;font-weight:700;cursor:pointer}
+.scale button:hover,.scale button:focus{outline:2px solid var(--accent);outline-offset:1px}.scale button.selected{background:var(--accent);color:#fff;border-color:var(--accent)}
+.scale-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem;margin-top:7px}
+.actions{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:20px;flex-wrap:wrap}
+button.action{border:0;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer}.primary{background:var(--accent);color:#fff}.secondary{background:#e8e4de;color:var(--ink)}
+.hidden{display:none}.results-grid{display:grid;gap:14px}.result-row{display:grid;grid-template-columns:210px 1fr 78px;gap:12px;align-items:center}
+.bar{height:18px;background:#e6e1d9;border-radius:99px;overflow:hidden}.fill{height:100%;background:var(--accent)}.result-card{background:var(--good);border:1px solid #d7e3dc;border-radius:12px;padding:15px}
+.result-card h3{margin:0 0 5px}ul{padding-left:20px}textarea{width:100%;min-height:100px;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit}
+@media(max-width:720px){.scale{grid-template-columns:repeat(2,1fr)}.result-row{grid-template-columns:1fr}}
+@media print{.no-print{display:none!important}body{background:#fff}.hero,.panel{box-shadow:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+  <h1>Five Practices Leadership Self-Assessment</h1>
+  <p>This self-assessment helps you reflect on how frequently you engage in behaviors associated with Kouzes and Posner's Five Practices of Exemplary Leadership.</p>
+  <div class="notice"><strong>Important:</strong> This is an instructor-created educational implementation based on the items provided for this course. It is not the official Leadership Practices Inventory (LPI), does not provide official LPI norms or percentile rankings, and should not be interpreted as a psychometrically validated substitute for the commercial LPI.</div>
+  <p class="small">Rate each behavior from <strong>1 = Almost Never</strong> to <strong>10 = Almost Always</strong>. Answer based on what you actually do, not what you believe an ideal leader should do.</p>
+</section>
+
+<section class="panel" id="quizPanel">
+  <div class="progress-wrap no-print">
+    <div id="progressText" class="small">Question 1 of 30</div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+  <div class="question" id="questionText"></div>
+  <div class="scale" id="scaleButtons" aria-label="Response scale"></div>
+  <div class="scale-labels"><span>1 — Almost Never</span><span>10 — Almost Always</span></div>
+  <div class="actions no-print">
+    <button class="action secondary" id="backBtn">Back</button>
+    <button class="action primary" id="nextBtn">Next</button>
+  </div>
+</section>
+
+<section class="panel hidden" id="resultsPanel">
+  <h2>Your Results</h2>
+  <p>Your score for each practice can range from <strong>6 to 60</strong>. The average shown beside each score is on the original 1–10 frequency scale.</p>
+  <div class="results-grid" id="resultsGrid"></div>
+  <div class="result-card" style="margin-top:18px"><h3 id="topPractice"></h3><p id="topPracticeText"></p></div>
+  <h2 style="margin-top:28px">Reflection</h2>
+  <p>Use these prompts to interpret your results rather than treating the highest score as your fixed “leadership style.”</p>
+  <ul>
+    <li>Which practice was highest for you? Does that result fit how you understand yourself?</li>
+    <li>Which practice was lowest? Is it less natural, less developed, or simply less available in your current context?</li>
+    <li>Which individual item would you most like to practice more intentionally?</li>
+    <li>How might your CliftonStrengths help you enact one or more of the Five Practices?</li>
+    <li>Where might your strengths need calibration so they do not interfere with a practice you value?</li>
+  </ul>
+  <label for="notes"><strong>Optional notes</strong></label>
+  <textarea id="notes" placeholder="Record anything you want to remember for Reflection One or later course work."></textarea>
+  <div class="actions no-print">
+    <button class="action secondary" id="restartBtn">Retake Assessment</button>
+    <button class="action secondary" id="copyBtn">Copy Results</button>
+    <button class="action primary" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+  <p id="copyStatus" class="small"></p>
+</section>
+
+<section class="panel">
+  <h2>The Five Practices</h2>
+  <ul>
+    <li><strong>Model the Way:</strong> clarify values and align actions with shared values.</li>
+    <li><strong>Inspire a Shared Vision:</strong> envision the future and enlist others in shared aspirations.</li>
+    <li><strong>Challenge the Process:</strong> seek opportunities, experiment, take risks, and learn from experience.</li>
+    <li><strong>Enable Others to Act:</strong> foster collaboration, build trust, and strengthen others.</li>
+    <li><strong>Encourage the Heart:</strong> recognize contributions and celebrate values and accomplishments.</li>
+  </ul>
+</section>
+</main>
+
+<script>
+const ITEMS = [{"n": 1, "text": "I set a personal example of what I expect of others.", "practice": "Model the Way"}, {"n": 2, "text": "I talk about future trends that will influence how our work gets done.", "practice": "Inspire a Shared Vision"}, {"n": 3, "text": "I seek out challenging opportunities that test my own skills and abilities.", "practice": "Challenge the Process"}, {"n": 4, "text": "I develop cooperative relationships among the people I work with.", "practice": "Enable Others to Act"}, {"n": 5, "text": "I praise people for a job well done.", "practice": "Encourage the Heart"}, {"n": 6, "text": "I make certain that people adhere to the principles and standards that have been agreed upon.", "practice": "Model the Way"}, {"n": 7, "text": "I describe a compelling image of what our future could be like.", "practice": "Inspire a Shared Vision"}, {"n": 8, "text": "I challenge people to try out new and innovative ways to do their work.", "practice": "Challenge the Process"}, {"n": 9, "text": "I actively listen to diverse points of view.", "practice": "Enable Others to Act"}, {"n": 10, "text": "I make it a point to let people know about my confidence in their abilities.", "practice": "Encourage the Heart"}, {"n": 11, "text": "I follow through on the promises and commitments that I make.", "practice": "Model the Way"}, {"n": 12, "text": "I appeal to others to share an exciting dream of the future.", "practice": "Inspire a Shared Vision"}, {"n": 13, "text": "I actively search for innovative ways to improve what is being done.", "practice": "Challenge the Process"}, {"n": 14, "text": "I treat people with dignity and respect.", "practice": "Enable Others to Act"}, {"n": 15, "text": "I make sure that people are creatively recognized for their contributions to the success of our projects.", "practice": "Encourage the Heart"}, {"n": 16, "text": "I ask for feedback on how my actions affect other people's performance.", "practice": "Model the Way"}, {"n": 17, "text": "I show others how their long-term interests can be realized by enlisting in a common vision.", "practice": "Inspire a Shared Vision"}, {"n": 18, "text": "I ask, \"What can be learned?\" when things do not go as expected.", "practice": "Challenge the Process"}, {"n": 19, "text": "I involve people in the decisions that directly impact their job performance.", "practice": "Enable Others to Act"}, {"n": 20, "text": "I publicly recognize people who exemplify commitment to shared values.", "practice": "Encourage the Heart"}, {"n": 21, "text": "I build consensus around a common set of values for running our organization.", "practice": "Model the Way"}, {"n": 22, "text": "I paint a \"big picture\" about what shared aspirations will look like in the future.", "practice": "Inspire a Shared Vision"}, {"n": 23, "text": "I identify measurable milestones that keep projects moving forward.", "practice": "Challenge the Process"}, {"n": 24, "text": "I give people a great deal of freedom and choice in deciding how to do their work.", "practice": "Enable Others to Act"}, {"n": 25, "text": "I tell stories of encouragement about the good work of others.", "practice": "Encourage the Heart"}, {"n": 26, "text": "I am clear about my philosophy of leadership.", "practice": "Model the Way"}, {"n": 27, "text": "I speak with genuine conviction about the higher meaning and purpose of our work.", "practice": "Inspire a Shared Vision"}, {"n": 28, "text": "I take initiative in anticipating and responding to change.", "practice": "Challenge the Process"}, {"n": 29, "text": "I ensure that people grow in their jobs by learning new skills and developing themselves.", "practice": "Enable Others to Act"}, {"n": 30, "text": "I get personally involved in recognizing people and celebrating accomplishments.", "practice": "Encourage the Heart"}];
+const PRACTICES = ["Model the Way","Inspire a Shared Vision","Challenge the Process","Enable Others to Act","Encourage the Heart"];
+const DESCRIPTIONS = {
+  "Model the Way":"Your responses suggest that you frequently focus on credibility through example, commitments, standards, values, and feedback about your own impact.",
+  "Inspire a Shared Vision":"Your responses suggest that you frequently focus on future possibilities, shared aspirations, purpose, and helping others see themselves in a compelling future.",
+  "Challenge the Process":"Your responses suggest that you frequently seek improvement, experiment, learn from setbacks, respond to change, and create progress through achievable milestones.",
+  "Enable Others to Act":"Your responses suggest that you frequently emphasize collaboration, dignity, listening, involvement, autonomy, and the development of other people.",
+  "Encourage the Heart":"Your responses suggest that you frequently emphasize recognition, confidence, appreciation, celebration, and reinforcing shared values through encouragement."
+};
+let current=0; let responses=Array(ITEMS.length).fill(null);
+const qText=document.getElementById("questionText"), scale=document.getElementById("scaleButtons"),
+progressText=document.getElementById("progressText"), progressFill=document.getElementById("progressFill"),
+backBtn=document.getElementById("backBtn"), nextBtn=document.getElementById("nextBtn");
+
+function renderQuestion(){
+  const item=ITEMS[current];
+  qText.textContent=`${item.n}. ${item.text}`;
+  progressText.textContent=`Question ${current+1} of ${ITEMS.length}`;
+  progressFill.style.width=`${((current+1)/ITEMS.length)*100}%`;
+  scale.innerHTML="";
+  for(let i=1;i<=10;i++){
+    const b=document.createElement("button"); b.type="button"; b.textContent=i;
+    if(responses[current]===i)b.classList.add("selected");
+    b.setAttribute("aria-label",`Rate ${i} out of 10`);
+    b.onclick=()=>{responses[current]=i;renderQuestion();};
+    scale.appendChild(b);
+  }
+  backBtn.disabled=current===0;
+  nextBtn.textContent=current===ITEMS.length-1?"See Results":"Next";
+}
+function showResults(){
+  if(responses.some(x=>x===null)){alert("Please answer every item before viewing your results.");return;}
+  const sums=Object.fromEntries(PRACTICES.map(p=>[p,0]));
+  ITEMS.forEach((it,i)=>sums[it.practice]+=responses[i]);
+  const ordered=PRACTICES.map(p=>({p,total:sums[p],avg:sums[p]/6})).sort((a,b)=>b.total-a.total);
+  const grid=document.getElementById("resultsGrid");grid.innerHTML="";
+  ordered.forEach(r=>{
+    const row=document.createElement("div");row.className="result-row";
+    row.innerHTML=`<strong>${r.p}</strong><div class="bar"><div class="fill" style="width:${(r.total/60)*100}%"></div></div><span>${r.total} / 60<br><span class="small">avg ${r.avg.toFixed(1)}</span></span>`;
+    grid.appendChild(row);
+  });
+  const top=ordered[0];
+  document.getElementById("topPractice").textContent=`Your highest-frequency practice: ${top.p}`;
+  document.getElementById("topPracticeText").textContent=DESCRIPTIONS[top.p];
+  document.getElementById("quizPanel").classList.add("hidden");
+  document.getElementById("resultsPanel").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+nextBtn.onclick=()=>{if(responses[current]===null){alert("Please select a response before continuing.");return;} if(current<ITEMS.length-1){current++;renderQuestion();}else showResults();};
+backBtn.onclick=()=>{if(current>0){current--;renderQuestion();}};
+document.getElementById("restartBtn").onclick=()=>{if(confirm("Retake the assessment? Your current responses will be cleared.")){current=0;responses=Array(ITEMS.length).fill(null);document.getElementById("resultsPanel").classList.add("hidden");document.getElementById("quizPanel").classList.remove("hidden");renderQuestion();window.scrollTo({top:0,behavior:"smooth"});}};
+document.getElementById("copyBtn").onclick=async()=>{
+  const sums=Object.fromEntries(PRACTICES.map(p=>[p,0])); ITEMS.forEach((it,i)=>sums[it.practice]+=responses[i]);
+  const ordered=PRACTICES.map(p=>({p,total:sums[p],avg:sums[p]/6})).sort((a,b)=>b.total-a.total);
+  const text="Five Practices Leadership Self-Assessment\n\n"+ordered.map((r,i)=>`${i+1}. ${r.p}: ${r.total}/60 (average ${r.avg.toFixed(1)}/10)`).join("\n")+"\n\nNote: Instructor-created educational implementation; not an official LPI report.";
+  try{await navigator.clipboard.writeText(text);document.getElementById("copyStatus").textContent="Results copied.";}catch(e){document.getElementById("copyStatus").textContent="Your browser blocked copying. Use Print / Save as PDF instead.";}
+};
+renderQuestion();
+</script>
+</body>
+</html>
